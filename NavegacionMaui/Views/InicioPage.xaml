@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NavegacionMaui.Views.InicioPage"
+             Title="Mi Beca"
+             BackgroundColor="{StaticResource BrandBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Encabezado con acceso al Panel Admin -->
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Mi Beca"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource BrandInk}" />
+                    <Label Text="Aplicación de becas"
+                           FontSize="16"
+                           TextColor="{StaticResource BrandMuted}" />
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1"
+                        Text="Admin"
+                        FontSize="12"
+                        HeightRequest="36"
+                        VerticalOptions="Start"
+                        BackgroundColor="{StaticResource Secondary}"
+                        TextColor="{StaticResource SecondaryDarkText}"
+                        CornerRadius="4"
+                        Clicked="OnAdminLoginClicked" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{StaticResource BrandBorder}" />
+
+            <Label Text="Bienvenido"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource BrandInk}" />
+            <Label Text="Consulta las oportunidades disponibles, revisa sus avisos y realiza tu inscripción."
+                   FontSize="14"
+                   TextColor="{StaticResource BrandInk}" />
+
+            <Button Text="Ver oportunidades"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource PrimaryDarkText}"
+                    CornerRadius="4"
+                    Clicked="OnExplorarClicked" />
+
+            <Label Text="Becas disponibles"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource BrandInk}"
+                   Margin="0,10,0,0" />
+
+            <!-- Lista dinámica de convocatorias publicadas -->
+            <VerticalStackLayout x:Name="ConvocatoriasContainer" Spacing="14" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
