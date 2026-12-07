@@ -304,7 +304,7 @@ public partial class InscripcionPage : ContentPage
             Documentos = _documentosAdjuntos.Values.ToList()
         };
 
-        BecaService.Instancia.Solicitudes.Add(nuevaSolicitud);
+        BecaService.Instancia.AgregarSolicitud(nuevaSolicitud);
 
         await DisplayAlert("¡Solicitud enviada!", $"Tu inscripción a {_convocatoria.Titulo} quedó registrada correctamente.", "Finalizar");
         await Navigation.PopAsync();

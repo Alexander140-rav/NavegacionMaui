@@ -21,7 +21,7 @@
                 </VerticalStackLayout>
 
                 <Button Grid.Column="1"
-                        Text="Admin"
+                        Text="Iniciar sesión"
                         FontSize="12"
                         HeightRequest="36"
                         VerticalOptions="Start"

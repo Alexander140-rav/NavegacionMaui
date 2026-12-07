@@ -2,16 +2,18 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="NavegacionMaui.Views.LoginPage"
-             Title="Acceso Administrativo"
+             Title="Acceso al Sistema"
              BackgroundColor="{StaticResource BrandBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="18" VerticalOptions="Center">
-            <Label Text="Panel Administrativo"
+            <Label x:Name="TituloLabel"
+                   Text="Iniciar Sesión"
                    FontSize="26"
                    FontAttributes="Bold"
                    TextColor="{StaticResource BrandInk}" />
-            <Label Text="Inicia sesión para gestionar convocatorias, formularios y solicitudes."
+            <Label x:Name="SubtituloLabel"
+                   Text="Ingresa con tu cuenta de administrador o aspirante, o crea una cuenta nueva."
                    FontSize="14"
                    TextColor="{StaticResource BrandMuted}" />
 
@@ -23,12 +25,41 @@
                    CornerRadius="4"
                    HasShadow="False">
                 <VerticalStackLayout Spacing="14">
+
+                    <!-- Campos visibles solo al crear cuenta -->
+                    <VerticalStackLayout x:Name="RegistroCamposLayout" IsVisible="False" Spacing="10">
+                        <Label Text="Nombre completo"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource BrandInk}" />
+                        <Entry x:Name="NombreEntry"
+                               Placeholder="Ej. Juan Pérez"
+                               TextColor="{StaticResource BrandInk}"
+                               BackgroundColor="{StaticResource BrandBackground}" />
+
+                        <Label Text="Tipo de cuenta (Rol)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource BrandInk}" />
+                        <Picker x:Name="RolPicker"
+                                Title="Selecciona el rol"
+                                TextColor="{StaticResource BrandInk}"
+                                BackgroundColor="{StaticResource BrandBackground}">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Usuario</x:String>
+                                    <x:String>Admin</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+
                     <Label Text="Correo electrónico"
                            FontSize="14"
                            FontAttributes="Bold"
                            TextColor="{StaticResource BrandInk}" />
                     <Entry x:Name="CorreoEntry"
-                           Placeholder="admin@mibeca.gob.mx"
+                           Placeholder="correo@mibeca.gob.mx"
                            Keyboard="Email"
                            TextColor="{StaticResource BrandInk}"
                            BackgroundColor="{StaticResource BrandBackground}" />
@@ -43,17 +74,25 @@
                            TextColor="{StaticResource BrandInk}"
                            BackgroundColor="{StaticResource BrandBackground}" />
 
-                    <Button Text="Iniciar sesión"
+                    <Button x:Name="AccionPrincipalBtn"
+                            Text="Iniciar sesión"
                             BackgroundColor="{StaticResource Primary}"
                             TextColor="{StaticResource PrimaryDarkText}"
                             CornerRadius="4"
-                            Clicked="OnLoginClicked" />
+                            Clicked="OnAccionPrincipalClicked" />
+
+                    <Button x:Name="CambiarModoBtn"
+                            Text="¿No tienes cuenta? Crear cuenta nueva"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource BrandInk}"
+                            FontAttributes="Bold"
+                            Clicked="OnCambiarModoClicked" />
                 </VerticalStackLayout>
             </Frame>
 
-            <Label Text="Credenciales de prueba: admin@mibeca.gob.mx / 123"
+            <Label Text="Cuentas iniciales: admin@mibeca.gob.mx / 123  |  alumno@mibeca.gob.mx / 123"
                    FontSize="12"
-                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
                    TextColor="{StaticResource BrandMuted}" />
         </VerticalStackLayout>
     </ScrollView>

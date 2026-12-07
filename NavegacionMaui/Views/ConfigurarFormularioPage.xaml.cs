@@ -154,6 +154,8 @@ public partial class ConfigurarFormularioPage : ContentPage
             Campos = _camposSeleccionados
         };
 
+        BecaService.Instancia.GuardarConvocatoria(_convocatoria);
+
         await DisplayAlert("Guardado", $"Formulario configurado con {_camposSeleccionados.Count} campos.", "OK");
         await Navigation.PopAsync();
     }

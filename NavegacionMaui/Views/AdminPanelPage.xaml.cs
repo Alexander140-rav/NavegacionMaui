@@ -78,7 +78,6 @@ public partial class AdminPanelPage : ContentPage
                 TextColor = (Color)Application.Current!.Resources["SecondaryDarkText"],
                 CornerRadius = 4
             };
-            // En el Paso 8 conectaremos aquí ConfigurarFormularioPage
             btnFormulario.Clicked += async (s, e) => await ConfigurarFormularioRapidoAsync(conv);
 
             var btnEstado = new Button
@@ -160,7 +159,7 @@ public partial class AdminPanelPage : ContentPage
         string folio = BecaService.Instancia.GenerarFolio(2026);
         var nueva = new Convocatoria
         {
-            Id = BecaService.Instancia.Convocatorias.Count + 1,
+            Id = 0, // SQLite asigna el ID autoincremental
             Folio = folio,
             Anio = 2026,
             Consecutivo = BecaService.Instancia.Convocatorias.Count + 1,
@@ -178,9 +177,9 @@ public partial class AdminPanelPage : ContentPage
             Estado = EstadoConvocatoria.Borrador
         };
 
-        BecaService.Instancia.Convocatorias.Add(nueva);
+        BecaService.Instancia.GuardarConvocatoria(nueva);
         CargarConvocatoriasAdmin();
-        await DisplayAlert("Convocatoria creada", $"Se generó el folio automático: {folio}\nEstado actual: Borrador.", "OK");
+        await DisplayAlert("Convocatoria creada", $"Se generó el folio automático: {folio}\nGuardado en SQLite (Estado: Borrador).", "OK");
     }
 
     private async Task CambiarEstadoConvocatoriaAsync(Convocatoria conv)
@@ -188,6 +187,7 @@ public partial class AdminPanelPage : ContentPage
         if (conv.Estado == EstadoConvocatoria.Publicada)
         {
             conv.Estado = EstadoConvocatoria.Cerrada;
+            BecaService.Instancia.GuardarConvocatoria(conv);
             CargarConvocatoriasAdmin();
             await DisplayAlert("Convocatoria cerrada", "Ya no se aceptan nuevas solicitudes. Las solicitudes recibidas se conservan.", "OK");
         }
@@ -216,7 +216,8 @@ public partial class AdminPanelPage : ContentPage
             FechaPublicacion = DateTime.Now
         });
 
-        await DisplayAlert("Aviso publicado", "El comunicado ya es visible para los participantes en los detalles de la beca.", "OK");
+        BecaService.Instancia.GuardarConvocatoria(conv);
+        await DisplayAlert("Aviso publicado", "El comunicado se guardó en SQLite y ya es visible en los detalles de la beca.", "OK");
     }
 
     private async Task VerYExportarSolicitudesAsync(Convocatoria conv)
@@ -272,6 +273,7 @@ public partial class AdminPanelPage : ContentPage
 
     private async void OnCerrarSesionClicked(object sender, EventArgs e)
     {
+        BecaService.Instancia.CerrarSesion();
         await Navigation.PopToRootAsync();
     }
 }
